@@ -1,5 +1,5 @@
 [versions]
-processor = "2026.4-SNAPSHOT"
+processor = "2026.4"
 
 build-plugins = "2026.7"
 api = "2024.2"
