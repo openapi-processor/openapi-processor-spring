@@ -105,7 +105,7 @@ tasks.withType<Test>().configureEach {
 }
 
 jacoco {
-    toolVersion = libs.versions.jacoco.get()
+    toolVersion = build.versions.jacoco.get()
 }
 
 tasks.jacocoTestReport {

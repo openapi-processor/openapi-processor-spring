@@ -1,4 +1,4 @@
-import org.gradle.accessors.dm.LibrariesForLibs
+import org.gradle.accessors.dm.LibrariesForBuild
 
 plugins {
     jacoco
@@ -6,10 +6,10 @@ plugins {
 }
 
 // see buildSrc/build.gradle.kts
-val libs = the<LibrariesForLibs>()
+val build = the<LibrariesForBuild>()
 
 jacoco {
-    toolVersion = libs.versions.jacoco.get()
+    toolVersion = build.versions.jacoco.get()
 }
 
 tasks.named<JacocoReport>("jacocoTestReport") {
