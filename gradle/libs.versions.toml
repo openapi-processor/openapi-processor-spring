@@ -37,5 +37,5 @@ kotest-runner = { module = "io.kotest:kotest-runner-junit5" }
 kotest-table = { module = "io.kotest:kotest-assertions-table" }
 mockk = "io.mockk:mockk:1.14.13"
 
-groovy-bom = "org.apache.groovy:groovy-bom:5.1.2"
+groovy-bom = "org.apache.groovy:groovy-bom:6.0.1"
 spock = "org.spockframework:spock-core:2.5-groovy-5.0"
