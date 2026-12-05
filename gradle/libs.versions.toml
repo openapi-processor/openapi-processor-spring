@@ -8,9 +8,6 @@ base = "2026.4"
 target-jdk = "11"
 build-jdk = "17"
 
-jacoco = "0.8.16"
-jacocolog = "4.0.1"
-
 [libraries]
 openapi-processor-api = { module = "io.openapiprocessor:openapi-processor-api", version.ref = "api" }
 openapi-processor-test-base = { module = "io.openapiprocessor:openapi-processor-test", version.ref = "base" }
