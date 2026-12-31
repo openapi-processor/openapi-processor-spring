@@ -8,6 +8,7 @@ package io.openapiprocessor.spring.writer.java
 import io.openapiprocessor.core.converter.ApiOptions
 import io.openapiprocessor.core.writer.SourceFormatter
 import io.openapiprocessor.core.writer.WriterFactory
+import io.openapiprocessor.spring.processor.SpringApiOptions
 import java.io.StringWriter
 import java.io.Writer
 
@@ -19,7 +20,7 @@ class AdditionalEnumWriter {
         }
 
         val piWriter = createPackageInfoWriter(options, factory)
-        writePackageInfo(options, piWriter, formatter)
+        writePackageInfo(options as SpringApiOptions, piWriter, formatter)
         piWriter.close()
 
         val writer = createFactoryWriter(options, factory)
@@ -27,7 +28,7 @@ class AdditionalEnumWriter {
         writer.close()
     }
 
-    private fun writePackageInfo(options: ApiOptions, writer: Writer, formatter: SourceFormatter) {
+    private fun writePackageInfo(options: SpringApiOptions, writer: Writer, formatter: SourceFormatter) {
         val raw = StringWriter()
         PackageInfoWriter(options).writePackageInfo(raw)
         writer.write(formatter.format(raw.toString()))

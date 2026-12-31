@@ -5,16 +5,26 @@
 
 package io.openapiprocessor.spring.writer.java
 
-import io.openapiprocessor.core.converter.ApiOptions
+import io.openapiprocessor.spring.processor.SpringApiOptions
 import java.io.Writer
 
-class PackageInfoWriter(val options: ApiOptions) {
+class PackageInfoWriter(val options: SpringApiOptions) {
 
     fun writePackageInfo(target: Writer) {
-        target.write("""
-            @org.springframework.lang.NonNullApi
-            @org.springframework.lang.NonNullFields
-            package ${options.packageName}.spring;
-            """.trimIndent())
+        when(options.springNullable) {
+            "jspecify" -> {
+                target.write("""
+                    @org.jspecify.annotations.NullMarked
+                    package ${options.packageName}.spring;
+                    """.trimIndent())
+            }
+            "springframework", null -> {
+                target.write("""
+                    @org.springframework.lang.NonNullApi
+                    @org.springframework.lang.NonNullFields
+                    package ${options.packageName}.spring;
+                    """.trimIndent())
+            }
+        }
     }
 }

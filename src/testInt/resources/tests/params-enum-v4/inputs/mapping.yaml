@@ -1,0 +1,8 @@
+openapi-processor-spring: v2
+
+options:
+  package-name: generated
+  format-code: false
+  enum-type: framework
+  spring:
+    version: v4

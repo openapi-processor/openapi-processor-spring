@@ -15,6 +15,7 @@ val ALL_3x: List<TestParams2> = join(
     tests("endpoint-http-mapping-32", apis = listOf(API_32), modelTypes = MT_X),
     tests("params-complex-data-types"),
     testX("params-enum"),
+    testX("params-enum-v4"),
     testX("params-pageable-mapping"),
     testX("params-path-simple-data-types"),
     testX("params-query-annotate-simple-mapping"),

@@ -32,12 +32,22 @@ class SpringOptionsConverter(private val mappingReader: SpringMappingReader) {
             options.springVersion = mapping.options.spring.version
 
             when(options.springVersion?.lowercase()) {
+                "v2" -> {
+                    if (options.beanValidation) {
+                        options.beanValidationFormat = "javax"
+                    }
+                    options.springNullable = "springframework"
+                }
                 "v3" -> {
-                    options.beanValidationFormat = "javax"
+                    if (options.beanValidation) {
+                        options.beanValidationFormat = "jakarta"
+                    }
                     options.springNullable = "springframework"
                 }
                 "v4" -> {
-                    options.beanValidationFormat = "jakarta"
+                    if (options.beanValidation) {
+                        options.beanValidationFormat = "jakarta"
+                    }
                     options.springNullable = "jspecify"
                 }
                 else -> {
