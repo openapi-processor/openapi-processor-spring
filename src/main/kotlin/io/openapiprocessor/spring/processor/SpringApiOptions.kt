@@ -9,4 +9,6 @@ import io.openapiprocessor.core.converter.ApiOptions
 
 class SpringApiOptions: ApiOptions() {
     var springAnnotations: String = "mapping"
+    var springVersion: String? = null
+    var springNullable: String? = null
 }

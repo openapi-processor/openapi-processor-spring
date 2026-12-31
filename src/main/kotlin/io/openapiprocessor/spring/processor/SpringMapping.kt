@@ -5,6 +5,11 @@
 
 package io.openapiprocessor.spring.processor
 
-class SpringMappingOptionsValues(val annotations: String = "mapping")
+class SpringMappingOptionsValues(
+    val annotations: String = "mapping",
+    val version: String? = null
+)
+
 class SpringMappingOptions(val spring: SpringMappingOptionsValues = SpringMappingOptionsValues())
 class SpringMapping(val options: SpringMappingOptions)
+

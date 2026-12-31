@@ -29,7 +29,21 @@ class SpringOptionsConverter(private val mappingReader: SpringMappingReader) {
             }
 
             options.springAnnotations = mapping.options.spring.annotations
+            options.springVersion = mapping.options.spring.version
 
+            when(options.springVersion?.lowercase()) {
+                "v3" -> {
+                    options.beanValidationFormat = "javax"
+                    options.springNullable = "springframework"
+                }
+                "v4" -> {
+                    options.beanValidationFormat = "jakarta"
+                    options.springNullable = "jspecify"
+                }
+                else -> {
+                    // nop
+                }
+            }
         } catch (t: Throwable) {
             throw InvalidMappingException("failed to parse 'mapping.yaml' configuration!", t)
         }

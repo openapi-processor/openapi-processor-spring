@@ -1,0 +1,60 @@
+{
+  "$id": "https://openapiprocessor.io/schemas/mapping/spring-v2.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "JSON Schema for openapi-processor-spring mapping.yaml v2",
+  "description": "openapi-processor-spring configuration and type mappings",
+  "type": "object",
+  "allOf": [
+    { "$ref": "#/definitions/SpringMapping" },
+    { "$ref": "https://openapiprocessor.io/schemas/mapping/mapping-v18.json" }
+  ],
+  "definitions": {
+    "SpringMapping": {
+      "type": "object",
+      "properties": {
+        "openapi-processor-spring": {
+          "description": "version of the spring mapping format.",
+          "enum": ["v2"]
+        },
+        "openapi-processor-mapping": {
+          "description": "version of the mapping format.",
+          "type": "string"
+        },
+        "options": {
+          "$ref": "#/definitions/SpringOptions"
+        }
+      },
+      "oneOf": [
+        { "required": ["openapi-processor-spring"] },
+        { "required": ["openapi-processor-mapping"] }
+      ]
+    },
+    "SpringOptions": {
+      "type": "object",
+      "properties": {
+        "spring": {
+          "description": "spring processor configuration options.",
+          "type": "object",
+          "properties": {
+            "annotations": {
+              "description": "annotation family, mapping or exchange. Default is mapping.",
+              "type": "string",
+              "enum": [
+                "mapping",
+                "exchange"
+              ]
+            },
+            "version": {
+              "description": "Spring Boot version. Controls javax/jakarta/jspecify. Default is unset.",
+              "type": "string",
+              "enum": [
+                "v3",
+                "v4"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
