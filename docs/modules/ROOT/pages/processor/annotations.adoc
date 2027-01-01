@@ -29,7 +29,7 @@ options:
   package-name: io.openapiprocesser
 
   spring: # <2>
-    # default, i.e., mapping annotations
+    # use mapping annotations, the default
     #annotations: mapping
     # use exchange annotations
     annotations: exchange # <3>
