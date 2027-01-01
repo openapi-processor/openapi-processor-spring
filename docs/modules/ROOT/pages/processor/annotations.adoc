@@ -68,3 +68,42 @@ Here is a small example diff that shows which lines of the generated code would 
 
  }
 ----
+
+=== `readOnly`/`writeOnly` breakage
+
+[IMPORTANT]
+====
+Using the exchange annotations on the client side breaks `readOnly`/`writeOnly` Jackson serialization and deserialization by default.
+
+Use `MapperFeature.INVERSE_READ_WRITE_ACCESS` to fix this.
+====
+
+OpenAPI defines `readOnly` and `writeOnly` from the server’s point of view:
+
+* `readOnly`: the server emits it; clients are not supposed to send it
+* `writeOnly`:  clients send it; the server should not echo it back
+
+The processor translates them directly into the `access` property of `@JsonProperty` annotation:
+
+* `@JsonProperty(access = READ_ONLY, ...)`.
+* `@JsonProperty(access = WRITE_ONLY, ...)`.
+
+Jackson considers those access modes as serialization and deserialization directions. This breaks on the client side by default because it is using the same directions as on server side. The access mode should be reversed on the client side.
+
+To switch `readOnly`/`writeOnly`  for the client side configure Jackson with `MapperFeature.INVERSE_READ_WRITE_ACCESS`.
+
+[cols="1,2,2,2",options="header"]
+|===
+|Access |Default server oriented serialization (Java -> JSON) |Default deserialization (JSON -> Java) |With `INVERSE_READ_WRITE_ACCESS`
+
+|`READ_ONLY`
+|*Allowed* (to read from the java object)
+|*Ignored / skipped*
+|*Skipped* on serialize; *allowed* on deserialize
+
+|`WRITE_ONLY`
+|*Ignored / skipped*
+|*Allowed* (to write to the java object)
+|*Allowed* on serialize; *skipped* on deserialize
+
+|===
